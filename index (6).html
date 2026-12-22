@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Большое средневековое путешествие — исторический квест</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--navy:#172747;--blue:#2f5c9e;--gold:#f5bd55;--cream:#fff8e9;--ink:#26334b;--muted:#66748c;--green:#26835e;--red:#bd4d50}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Nunito,"Segoe UI",sans-serif;background:#e9eff8}
+.page{max-width:1200px;margin:auto;padding:18px}
+header{position:relative;overflow:hidden;border-radius:25px;padding:25px 30px;color:#fff;background:linear-gradient(115deg,#182e54,#315f91 60%,#80639a);box-shadow:0 14px 32px #17274730}
+header:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff28;border-radius:50%;right:-55px;top:-120px;box-shadow:0 0 0 22px #ffffff0c,0 0 0 48px #ffffff0a}
+.kicker{font-size:12px;letter-spacing:2px;font-weight:900;text-transform:uppercase;color:#f7d58e}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.08;margin:8px 0;font-weight:900;max-width:800px}
+header p{max-width:720px;color:#e4ebf6;margin:10px 0 0}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.tag{border:1px solid #ffffff55;background:#ffffff16;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:800}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr);gap:17px;margin-top:17px}
+.card{background:#fff;border:1px solid #d9e1ed;border-radius:21px;box-shadow:0 8px 25px #20385b0c;padding:19px}
+.map-card{background:linear-gradient(145deg,#fffdf5,#f7f0dc);position:relative;overflow:hidden}
+.map-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h2{margin:0;font-size:21px}.sub{color:var(--muted);font-size:13px;margin:3px 0 12px}
+.map-wrap{position:relative;border-radius:17px;overflow:hidden;border:1px solid #d9d1b9;background:#f4edda}
+svg{display:block;width:100%;height:auto}
+.land{fill:#e5d6b2;stroke:#bba982;stroke-width:2;stroke-linejoin:round}
+.island{fill:#e5d6b2;stroke:#bba982;stroke-width:1.4}
+.waterlabel{font:italic 17px Georgia,serif;fill:#8fa9b3;letter-spacing:2px}
+.maplabel{font:800 13px Nunito,sans-serif;fill:#7c6c50;letter-spacing:1px}
+.route{fill:none;stroke:#bb793a;stroke-width:4;stroke-dasharray:8 8;stroke-linecap:round;opacity:.85}
+.route-glow{fill:none;stroke:#fff;stroke-width:9;opacity:.65}
+.pin{cursor:pointer}.pin circle{fill:#fff;stroke:#bb793a;stroke-width:4}.pin text{font:900 13px Nunito,sans-serif;fill:#24334c;text-anchor:middle;dominant-baseline:middle}
+.pin.done circle{fill:#2b9469;stroke:#fff}.pin.done text{fill:#fff}.pin.locked{opacity:.4;cursor:not-allowed}
+.pin.active circle{fill:#f6bd55;stroke:#fff;stroke-width:5;filter:drop-shadow(0 3px 4px #8c5b2c66)}
+.pin:hover{filter:brightness(1.04)}
+.compass{font:32px Georgia,serif;fill:#8d7954}
+.map-legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:10px;color:#6e715f;font-size:12px;font-weight:800}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:#f6bd55}.dot.done{background:#2b9469}.dot.lock{background:#c6c0b2}
+.side{display:flex;flex-direction:column;gap:13px}
+.profile{background:linear-gradient(145deg,#fff,#f2f5fb)}
+.scorebox{display:flex;align-items:center;justify-content:space-between;background:#edf3fc;border-radius:15px;padding:13px 15px;margin-top:12px}
+.score-num{font-size:30px;font-weight:900;color:#2d5b9a;line-height:1}.score-num small{font-size:13px;color:#71809a}
+.progress{height:9px;border-radius:20px;background:#e3e8f0;overflow:hidden;margin-top:12px}.progress span{height:100%;display:block;width:0;background:linear-gradient(90deg,#3a8c70,#f0bd5a);transition:width .3s}
+.station-list{display:grid;gap:8px;margin-top:13px}
+.station-row{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;background:#f5f7fb;border:1px solid #e7ebf2;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.station-row:disabled{cursor:not-allowed;opacity:.5}.station-row.current{border-color:#e7b34f;background:#fff8e8}.station-row.done{background:#edf8f2;border-color:#cde9da}
+.st-icon{width:35px;height:35px;border-radius:11px;background:#e8eef8;display:grid;place-items:center;font-size:19px;flex-shrink:0}
+.station-row b{display:block;font-size:13px}.station-row small{display:block;color:#78849a;font-size:11px}
+.badge{margin-left:auto;font-size:11px;font-weight:900;color:#6e7d94}
+.quiz{margin-top:17px;display:none}.quiz.show{display:block}
+.quiztop{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{border-radius:99px;background:#eef2f8;padding:6px 11px;color:#536681;font-size:12px;font-weight:900}
+.quiz h2{font-size:24px;margin:10px 0 4px}.intro{color:#68758b;margin:0 0 14px;font-size:14px}
+.qtext{font-size:18px;font-weight:900;margin:15px 0}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.answer{border:1.5px solid #dce4ef;background:#f8faff;border-radius:13px;padding:12px;text-align:left;font:700 14px Nunito,sans-serif;color:#26334b;cursor:pointer;min-height:54px}
+.answer:hover{border-color:#7594c6;background:#eff4ff}.answer.correct{background:#e8f7ef;border-color:#48a77a;color:#176947}.answer.incorrect{background:#fff0ee;border-color:#db7971;color:#a23f40}.answer:disabled{cursor:default}
+.feedback{display:none;padding:12px 14px;border-radius:12px;margin-top:12px;font-size:14px;font-weight:700}.feedback.show{display:block}.feedback.good{background:#e8f7ef;color:#176947}.feedback.bad{background:#fff0ee;color:#a23f40}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px;flex-wrap:wrap}
+button{font-family:inherit}.btn{border:0;border-radius:12px;padding:11px 17px;font-weight:900;cursor:pointer}.btn.primary{background:#2f5c9e;color:white}.btn.primary:disabled{opacity:.4;cursor:not-allowed}.btn.light{background:#edf1f7;color:#42536d}
+.startbox{text-align:center;padding:20px 8px}.startbox .big{font-size:42px}.startbox p{max-width:570px;margin:8px auto 17px;color:#68758b}
+input{padding:11px 13px;border:1px solid #d8e0ec;border-radius:11px;font:inherit;width:min(280px,100%)}
+.finish{display:none;text-align:center;padding:28px 18px}.finish.show{display:block}.trophy{font-size:65px}.finish h2{font-size:30px;margin:5px}.finish p{color:#64738b}
+.review{max-width:650px;margin:15px auto;text-align:left;background:#f6f8fc;border-radius:14px;padding:14px;font-size:13px}
+footer{text-align:center;color:#8290a4;font-size:12px;padding:18px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.profile{grid-column:1/-1}}
+@media(max-width:560px){.page{padding:10px}.side{display:flex}header{padding:22px}.card{padding:14px}.answers{grid-template-columns:1fr}.maplabel{font-size:10px}.pin text{font-size:12px}}
+@media print{body{background:white}.page{max-width:none}.layout{display:block}.side,.quiz,.btn,footer{display:none!important}.card,header{box-shadow:none;break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<header>
+ <div class="kicker">Интерактивная историческая экспедиция · 6 класс</div>
+ <h1>Путешествие по средневековой Европе</h1>
+ <p>Проложи маршрут по карте, посети пять исторических станций и собери как можно больше очков. Каждая остановка открывается после предыдущей!</p>
+ <div class="tags"><span class="tag">🗺️ Карта Европы</span><span class="tag">📍 5 станций</span><span class="tag">⭐ 15 вопросов</span><span class="tag">🏆 15 очков</span></div>
+</header>
+
+<div class="layout" id="mainLayout">
+<section class="card map-card">
+ <div class="map-head"><h2>🧭 Карта твоего маршрута</h2><span class="chip" id="mapStatus">Начни экспедицию</span></div>
+ <p class="sub">Нажимай на золотую метку, чтобы отправиться на станцию. Следующая точка станет доступна после прохождения вопросов.</p>
+ <div class="map-wrap">
+ <svg viewBox="0 0 760 500" role="img" aria-label="Схематичная старинная карта Европы с пятью станциями исторического маршрута">
+  <defs>
+   <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r=".8" fill="#c9b98e" opacity=".4"/><path d="M0 21L21 0" stroke="#d8c9a6" stroke-width=".35" opacity=".4"/></pattern>
+   <filter id="shadow"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#735c37" flood-opacity=".25"/></filter>
+  </defs>
+  <rect width="760" height="500" fill="#e6eff0"/><rect width="760" height="500" fill="url(#paper)"/>
+  <text x="65" y="90" class="waterlabel">Атлантический океан</text><text x="535" y="455" class="waterlabel">Средиземное море</text>
+  <!-- Схематичный контур Европы -->
+  <path class="land" d="M172 54 L220 43 260 62 287 52 321 73 354 68 379 91 416 87 438 111 472 106 493 132 532 125 556 151 590 154 606 180 641 184 652 211 625 229 614 258 585 263 573 292 550 298 543 329 516 339 505 370 480 383 470 415 440 422 421 399 397 406 376 386 354 397 338 376 316 381 299 359 272 366 252 347 228 350 214 326 192 315 183 286 161 274 167 246 148 222 160 198 145 174 157 145 142 121 157 92Z"/>
+  <!-- Скандинавия -->
+  <path class="land" d="M370 22 L401 13 428 25 438 52 426 82 412 106 395 127 380 115 389 87 374 65Z"/>
+  <path class="land" d="M438 30 L466 20 484 40 480 72 462 97 444 83 450 57Z"/>
+  <!-- Британские острова -->
+  <path class="island" d="M122 154 L141 144 151 158 146 181 133 192 119 179Z"/>
+  <path class="island" d="M105 204 L120 195 129 209 121 229 107 232 98 218Z"/>
+  <!-- Италия, Балканы, острова -->
+  <path class="island" d="M365 344 L383 357 390 379 405 394 398 415 385 404 374 385 359 369Z"/>
+  <path class="island" d="M420 347 L442 356 455 375 445 389 430 377Z"/>
+  <path class="island" d="M475 398 L490 401 495 410 480 416Z"/>
+  <path class="island" d="M295 420 L319 414 331 422 321 431 300 432Z"/>
+  <path class="island" d="M530 352 L547 345 558 356 548 366 533 364Z"/>
+  <!-- Декоративные подписи -->
+  <text x="225" y="205" class="maplabel">ФРАНЦИЯ</text><text x="380" y="180" class="maplabel">ГЕРМАНИЯ</text>
+  <text x="475" y="250" class="maplabel">ВОСТОЧНАЯ</text><text x="480" y="265" class="maplabel">ЕВРОПА</text>
+  <text x="340" y="330" class="maplabel">ИТАЛИЯ</text><text x="75" y="250" class="maplabel">АНГЛИЯ</text>
+  <text x="380" y="68" class="maplabel">СКАНДИНАВИЯ</text>
+  <g transform="translate(690 70)"><circle r="28" fill="none" stroke="#9b8359" stroke-width="1.5"/><path d="M0 -24L6 0 0 24 -6 0Z" fill="#9b8359"/><path d="M-24 0L0 -6 24 0 0 6Z" fill="#c5a66d"/><text y="-37" text-anchor="middle" class="maplabel">N</text></g>
+  <!-- Маршрут -->
+  <path class="route-glow" d="M195 208 Q265 170 326 205 T440 265 T520 330 T270 240"/>
+  <path class="route" id="routePath" d="M195 208 Q265 170 326 205 T440 265 T520 330 T270 240"/>
+  <!-- pins -->
+  <g class="pin active" data-station="0" transform="translate(195 208)" filter="url(#shadow)"><circle r="19"/><text y="1">1</text></g>
+  <g class="pin locked" data-station="1" transform="translate(326 205)" filter="url(#shadow)"><circle r="19"/><text y="1">2</text></g>
+  <g class="pin locked" data-station="2" transform="translate(440 265)" filter="url(#shadow)"><circle r="19"/><text y="1">3</text></g>
+  <g class="pin locked" data-station="3" transform="translate(520 330)" filter="url(#shadow)"><circle r="19"/><text y="1">4</text></g>
+  <g class="pin locked" data-station="4" transform="translate(270 240)" filter="url(#shadow)"><circle r="19"/><text y="1">5</text></g>
+  <text x="175" y="177" class="maplabel">КРЕСТОВЫЕ ПОХОДЫ</text>
+  <text x="300" y="174" class="maplabel">ЖАКЕРИЯ</text>
+  <text x="417" y="236" class="maplabel">УОТ ТАЙЛЕР</text>
+  <text x="525" y="359" class="maplabel">СТОЛЕТНЯЯ ВОЙНА</text>
+  <text x="190" y="273" class="maplabel">ЖАННА Д’АРК</text>
+ </svg></div>
+ <div class="map-legend"><span><i class="dot"></i>Текущая станция</span><span><i class="dot done"></i>Пройдена</span><span><i class="dot lock"></i>Пока закрыта</span></div>
+ <div class="quiz" id="quiz">
+  <div class="quiztop"><span class="chip" id="qStation">СТАНЦИЯ 1</span><span class="chip" id="qCount">ВОПРОС 1 / 3</span></div>
+  <h2 id="qTitle">Крестовые походы</h2><p class="intro" id="qIntro"></p>
+  <div class="qtext" id="qText"></div><div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="controls"><span class="chip" id="qPoints">⭐ За верный ответ: +1</span><button class="btn primary" id="next" disabled>Ответить / Далее →</button></div>
+ </div>
+ <div class="startbox" id="welcome"><div class="big">🗺️</div><h2>Экспедиция начинается!</h2><p>Введи имя или название команды. Затем выбери первую станцию на карте и отвечай на вопросы. За каждый правильный ответ получай звезду.</p><input id="player" placeholder="Имя / команда"><br><br><button class="btn primary" id="begin">Отправиться в путь →</button></div>
+ <div class="finish" id="finish"><div class="trophy" id="trophy">🏆</div><h2 id="finishTitle">Путешествие завершено!</h2><p id="finishText"></p><div class="review" id="mistakes"></div><button class="btn primary" id="restart">Начать новое путешествие ↻</button></div>
+</section>
+
+<aside class="side">
+ <section class="card profile">
+  <div class="kicker" style="color:#6680a6">ТВОЙ ДНЕВНИК ПУТЕШЕСТВЕННИКА</div>
+  <h2 id="playerName">Отважный исследователь</h2>
+  <div class="scorebox"><div><div style="font-size:12px;color:#71809a;font-weight:900">СОБРАНО ОЧКОВ</div><div class="score-num"><span id="score">0</span><small> / 15</small></div></div><div style="font-size:34px">⭐</div></div>
+  <div class="progress"><span id="scoreBar"></span></div>
+  <p class="sub" style="margin:8px 0 0">Каждый правильный ответ приносит 1 очко.</p>
+ </section>
+ <section class="card">
+  <h2>📜 Станции маршрута</h2><p class="sub">Открывай их по порядку.</p>
+  <div class="station-list" id="stationList"></div>
+ </section>
+ <section class="card" style="background:linear-gradient(135deg,#fff8e8,#fff)">
+  <div style="font-size:24px">💡 Подсказка путешественнику</div>
+  <p style="margin:6px 0 0;color:#6c7180;font-size:13px">Внимательно читай пояснения после каждого ответа. Они помогут вспомнить даты, причины и итоги исторических событий.</p>
+ </section>
+</aside>
+</div>
+<footer>История Средних веков · 6 класс · Интерактивная учебная игра</footer>
+</main>
+<script>
+const data=[
+ {name:"Крестовые походы",icon:"✝️",place:"Иерусалим и Ближний Восток",intro:"Европейские рыцари отправляются в поход на Восток. Проверь, помнишь ли ты цели и даты Крестовых походов.",qs:[
+ ["В каком году начался Первый крестовый поход?",["1096 г.","1066 г.","1215 г.","1453 г."],0,"Первый крестовый поход начался в 1096 году после призыва папы Урбана II."],
+ ["Какую цель провозглашали участники походов?",["Освободить Иерусалим и Святую землю","Завоевать Скандинавию","Объединить Русь","Защитить Рим от викингов"],0,"Крестоносцы заявляли целью освобождение Иерусалима и христианских святынь."],
+ ["Как называли воинов, участвовавших в походах?",["Викинги","Крестоносцы","Гуситы","Ландскнехты"],1,"Участников походов называли крестоносцами: на одежде они носили крест."]
+ ]},
+ {name:"Восстание Жакерия",icon:"🌾",place:"Франция, 1358 год",intro:"Французские крестьяне восстают против феодального гнёта. Разберись в причинах и названии восстания.",qs:[
+ ["В каком году произошло восстание Жакерия?",["1215 г.","1358 г.","1381 г.","1415 г."],1,"Жакерия вспыхнула во Франции в 1358 году, во время Столетней войны."],
+ ["Почему восстание получило название «Жакерия»?",["Так звали предводителя","Так дворяне презрительно называли крестьян — Жак-простак","По названию города","По имени короля"],1,"Дворяне презрительно называли крестьян «Жак-простак» — отсюда и название."],
+ ["Против кого выступали участники Жакерии?",["Против феодалов и их притеснений","Против английских купцов","Против папы Римского","Против ремесленников"],0,"Крестьяне выступили против феодального гнёта, поборов и насилия знати. Восстание было подавлено."]
+ ]},
+ {name:"Восстание Уота Тайлера",icon:"🏹",place:"Англия, 1381 год",intro:"Английские крестьяне идут на Лондон, протестуя против налогов и зависимости. Вспомни лидеров и причины восстания.",qs:[
+ ["В каком году произошло восстание Уота Тайлера?",["1328 г.","1358 г.","1381 г.","1455 г."],2,"Крупное крестьянское восстание в Англии произошло в 1381 году."],
+ ["Что стало одним из непосредственных поводов к восстанию?",["Введение подушного налога","Начало Крестовых походов","Коронация Жанны д’Арк","Мир с Францией"],0,"Введение подушного налога особенно тяжело ударило по простому населению."],
+ ["Кто возглавил восставших?",["Жак Боном","Уот Тайлер","Карл VII","Эдуард III"],1,"Одним из руководителей восстания был Уот Тайлер. Известную роль играл и проповедник Джон Болл."]
+ ]},
+ {name:"Столетняя война",icon:"⚔️",place:"Франция и Англия, 1337–1453",intro:"Две королевские державы борются за земли и престол. Ответь на вопросы о самой продолжительной войне Средневековья.",qs:[
+ ["В какие годы продолжалась Столетняя война?",["1096–1099 гг.","1215–1225 гг.","1337–1453 гг.","1381–1415 гг."],2,"Столетняя война между Англией и Францией продолжалась с 1337 по 1453 год."],
+ ["Какое сражение 1346 года стало крупной победой англичан?",["Азенкур","Креси","Пуатье","Орлеан"],1,"В битве при Креси в 1346 году англичане одержали победу, в том числе благодаря длинным лукам."],
+ ["Какая страна в итоге одержала победу?",["Англия","Франция","Бургундия","Испания"],1,"Победу одержала Франция. К 1453 году англичане потеряли почти все владения на материке."]
+ ]},
+ {name:"Жанна д’Арк",icon:"👑",place:"Орлеан и Реймс, Франция",intro:"Молодая девушка становится символом сопротивления. Вспомни её подвиг и судьбу.",qs:[
+ ["Какое прозвище получила Жанна д’Арк?",["Орлеанская дева","Железная леди","Королева Севера","Дева Парижа"],0,"Жанну д’Арк называют Орлеанской девой. Она стала символом французского сопротивления."],
+ ["Освобождение какого города в 1429 году стало важнейшим успехом Жанны?",["Парижа","Лондона","Орлеана","Руана"],2,"В 1429 году французские войска сняли осаду Орлеана. Это стало важным переломным моментом войны."],
+ ["Что произошло с Жанной д’Арк?",["Она стала королевой","Попала в плен и была казнена в Руане","Стала править Англией","Уехала в Италию"],1,"Жанну захватили в плен и казнили в Руане в 1431 году. Позднее церковь признала её святой."]
+ ]}
+];
+let current=0,qi=0,score=0,unlocked=0,started=false,answered=false,errors=[];
+const el=id=>document.getElementById(id);
+function init(){
+ el("stationList").innerHTML="";
+ data.forEach((s,i)=>{let b=document.createElement("button");b.className="station-row"+(i===0?" current":"");b.id="row"+i;b.disabled=i>0;b.innerHTML=`<span class="st-icon">${s.icon}</span><span><b>${s.name}</b><small>${s.place}</small></span><span class="badge">${i===0?"ОТКРЫТА":"🔒"}</span>`;b.onclick=()=>selectStation(i);el("stationList").appendChild(b)});
+ document.querySelectorAll(".pin").forEach(p=>p.addEventListener("click",()=>selectStation(+p.dataset.station)));
+}
+function start(){started=true;let n=el("player").value.trim()||"Отважный исследователь";el("playerName").textContent=n;el("welcome").style.display="none";selectStation(0)}
+function selectStation(i){if(!started||i>unlocked)return;current=i;qi=0;el("finish").classList.remove("show");el("quiz").classList.add("show");render()}
+function render(){
+ answered=false;let s=data[current],q=s.qs[qi];el("qStation").textContent=`${s.icon} СТАНЦИЯ ${current+1} / 5`;el("qCount").textContent=`ВОПРОС ${qi+1} / 3`;el("qTitle").textContent=s.name;el("qIntro").textContent=s.intro;el("qText").textContent=q[0];el("answers").innerHTML="";
+ q[1].forEach((a,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(1040+i)+") "+a;b.onclick=()=>choose(i);el("answers").appendChild(b)});
+ el("feedback").className="feedback";el("feedback").textContent="";el("next").disabled=true;el("next").textContent="Проверить ответ →";el("qPoints").textContent="⭐ За верный ответ: +1";
+ document.querySelectorAll(".pin").forEach((p,i)=>p.classList.toggle("active",i===current));
+ document.querySelectorAll(".station-row").forEach((r,i)=>r.classList.toggle("current",i===current));
+ el("mapStatus").textContent=`Маршрут: станция ${current+1} из 5`;
+}
+function choose(n){if(answered)return;answered=true;let q=data[current].qs[qi],good=n===q[2];if(good)score++;else errors.push({question:q[0],right:q[1][q[2]]});
+ [...el("answers").children].forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add("correct");else if(i===n)b.classList.add("incorrect")});
+ el("score").textContent=score;el("scoreBar").style.width=(score/15*100)+"%";el("feedback").textContent=(good?"Верно! Ты заработал(а) 1 очко. ":"Пока не получилось. Правильный ответ: "+q[1][q[2]]+". ")+q[3];el("feedback").className="feedback show "+(good?"good":"bad");el("next").disabled=false;el("next").textContent=qi<2?"Следующий вопрос →":current<4?"Завершить станцию →":"Завершить путешествие →"}
+function next(){if(!answered)return;if(qi<2){qi++;render();return}document.querySelectorAll(".pin")[current].classList.remove("active");document.querySelectorAll(".pin")[current].classList.add("done");let row=el("row"+current);row.classList.add("done");row.querySelector(".badge").textContent="✓ ПРОЙДЕНА";
+ if(current===4){finish();return}unlocked=current+1;let nr=el("row"+unlocked);nr.disabled=false;nr.querySelector(".badge").textContent="ОТКРЫТА";document.querySelectorAll(".pin")[unlocked].classList.remove("locked");document.querySelectorAll(".pin")[unlocked].classList.add("active");el("quiz").classList.remove("show");el("welcome").style.display="block";el("welcome").innerHTML=`<div class="big">🧭</div><h2>Станция пройдена!</h2><p>Отличная работа! На твоей карте открылась следующая остановка: <b>${data[unlocked].name}</b>. Нажми на новую золотую метку или кнопку ниже.</p><button class="btn primary" id="continue">Продолжить маршрут →</button>`;el("continue").onclick=()=>selectStation(unlocked);el("mapStatus").textContent="Новая станция открыта!"}
+function finish(){el("quiz").classList.remove("show");el("welcome").style.display="none";el("finish").classList.add("show");let name=el("playerName").textContent;el("finishTitle").textContent=`${name}, маршрут пройден!`;let msg=score>=13?"Великолепно! Ты настоящий знаток средневековой истории.":score>=10?"Отличный результат! Ты хорошо знаешь историю Средних веков.":score>=7?"Хорошая работа! Повтори некоторые даты и события.":"Экспедиция завершена! Повтори темы и попробуй улучшить результат.";el("finishText").textContent=`${msg} Твой результат: ${score} из 15 очков.`;el("trophy").textContent=score>=13?"🏆":score>=10?"🥇":score>=7?"🥈":"📚";el("mistakes").innerHTML="<b>Что стоит повторить:</b><br>"+(errors.length?errors.map((e,i)=>`${i+1}. ${e.question}<br><span style="color:#21835e">Верный ответ: ${e.right}</span>`).join("<br><br>"):"Ошибок нет — идеальное прохождение!");el("mapStatus").textContent="Экспедиция завершена!"}
+function restart(){current=0;qi=0;score=0;unlocked=0;started=false;answered=false;errors=[];el("score").textContent="0";el("scoreBar").style.width="0";el("playerName").textContent="Отважный исследователь";el("finish").classList.remove("show");el("quiz").classList.remove("show");el("welcome").style.display="block";el("welcome").innerHTML='<div class="big">🗺️</div><h2>Экспедиция начинается!</h2><p>Введи имя или название команды. Затем выбери первую станцию на карте и отвечай на вопросы. За каждый правильный ответ получай звезду.</p><input id="player" placeholder="Имя / команда"><br><br><button class="btn primary" id="begin">Отправиться в путь →</button>';el("begin").onclick=start;document.querySelectorAll(".pin").forEach((p,i)=>{p.classList.toggle("locked",i>0);p.classList.toggle("done",false);p.classList.toggle("active",i===0)});init();el("mapStatus").textContent="Начни экспедицию"}
+el("begin").onclick=start;el("next").onclick=next;el("restart").onclick=restart;init();
+</script></body></html>
